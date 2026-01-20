@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RARE U | Ultra-Premium Streetwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CORE STYLES */
+        body { background-color: #000; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        .outline-text { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2); color: transparent; }
+        
+        /* HIDE SCROLLBARS */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ANIMATIONS */
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { animation: marquee 25s linear infinite; }
+        
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(40px) scale(0.95); } 
+            to { opacity: 1; transform: translateY(0) scale(1); } 
+        }
+        .reveal { animation: fadeInUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+        /* PREMIUM ARCHED BANNER */
+        .curved-wrapper { display: flex; justify-content: center; align-items: flex-end; gap: 15px; margin-top: -120px; position: relative; z-index: 20; perspective: 1000px; }
+        .arch-card { 
+            width: 14vw; border-radius: 30px 30px 0 0; overflow: hidden; 
+            background: #111; transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1); 
+            position: relative; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .arch-card:hover { transform: translateY(-10px) scale(1.02); border-color: rgba(255,0,0,0.5); box-shadow: 0 20px 40px rgba(255,0,0,0.1); }
+        .h-low { height: 20vw; transform: translateY(60px); }
+        .h-mid { height: 24vw; transform: translateY(30px); }
+        .h-high { height: 28vw; border-top: 3px solid #FF0000; }
+
+        /* CATEGORY CARDS */
+        .cat-card {
+            min-width: 320px; height: 450px; border-radius: 40px; overflow: hidden;
+            position: relative; flex-shrink: 0; transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+        }
+        .cat-card:hover { transform: translateY(-15px); border-color: #ff0000; }
+        .cat-card img { filter: grayscale(1); transition: 0.8s ease; }
+        .cat-card:hover img { filter: grayscale(0); scale: 1.1; }
+
+        /* GLASS POPUP */
+        #auth-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px); z-index: 2000; align-items: center; justify-content: center;
+            opacity: 0; transition: all 0.8s ease;
+        }
+        #auth-overlay.show { display: flex; opacity: 1; }
+        .auth-card { 
+            background: linear-gradient(145deg, #111, #000); border: 1px solid rgba(255,255,255,0.1); 
+            padding: 4rem; border-radius: 50px; width: 450px; text-align: center;
+            transform: scale(0.9); transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <div class="text-4xl font-black uppercase mb-2 tracking-tighter">RARE <span class="text-red-600">U</span></div>
+            <p class="text-[10px] uppercase tracking-[0.5em] text-zinc-500 mb-10 font-bold">The Inner Circle</p>
+            <input type="email" placeholder="EMAIL ADDRESS" class="w-full bg-zinc-900/50 border border-zinc-800 p-5 rounded-2xl mb-4 text-xs outline-none focus:border-red-600 transition text-white">
+            <button class="w-full bg-red-600 py-5 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-500" onclick="closePopup()">Access Collection</button>
+            <p class="mt-8 text-[9px] text-zinc-600 font-bold uppercase tracking-[0.2em] cursor-pointer hover:text-white transition" onclick="closePopup()">Continue as Guest</p>
+        </div>
+    </div>
+
+    <nav class="flex items-center justify-between px-8 py-4 bg-black/90 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-[100]">
+    <div class="text-2xl font-black italic tracking-tighter text-white">RARE<span class="text-red-600">U</span></div>
+    
+    <div class="hidden md:flex gap-8 items-center">
+        <a href="#" class="text-[11px] font-900 uppercase tracking-widest text-white hover:text-red-600 transition">Home</a>
+        <div class="group relative">
+            <span class="text-[11px] font-900 uppercase tracking-widest text-white cursor-pointer group-hover:text-red-600 transition">Products ▾</span>
+            <div class="hidden group-hover:block absolute top-full left-0 bg-[#0a0a0a] border border-zinc-800 min-w-[200px] py-4">
+                <a href="#" class="block px-6 py-2 text-[10px] text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase font-black">Shoes</a>
+                <a href="#" class="block px-6 py-2 text-[10px] text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase font-black">Watches</a>
+                <a href="#" class="block px-6 py-2 text-[10px] text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase font-black">Apparel</a>
+            </div>
+        </div>
+        <a href="#" class="text-[11px] font-900 uppercase tracking-widest text-white hover:text-red-600 transition">About Us</a>
+        <a href="#" class="text-[11px] font-900 uppercase tracking-widest text-white hover:text-red-600 transition">Contact Us</a>
+    </div>
+
+    <div class="flex items-center gap-6">
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-full px-4 py-1.5 focus-within:border-red-600 transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" placeholder="SEARCH..." class="bg-transparent border-none outline-none text-white text-[10px] ml-2 w-24">
+        </div>
+        
+        <button class="text-white hover:text-red-600 transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </button>
+        
+        <button class="text-white hover:text-red-600 transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        </button>
+    </div>
+</nav>
+
+    <section id="gender-gate" class="h-[90vh] flex flex-col md:flex-row p-4 gap-4">
+        <div class="w-full md:w-1/2 relative group overflow-hidden cursor-pointer rounded-[40px]" onclick="showSection('men')">
+            <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-[2s]">
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div class="text-center">
+                    <h2 class="text-8xl font-black italic tracking-tighter">MEN</h2>
+                    <p class="text-[10px] tracking-[1em] font-bold opacity-0 group-hover:opacity-100 transition duration-700 mt-4">ENTER UNIVERSE</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-full md:w-1/2 relative group overflow-hidden cursor-pointer rounded-[40px]" onclick="showSection('women')">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-[2s]">
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div class="text-center">
+                    <h2 class="text-8xl font-black italic tracking-tighter">WOMEN</h2>
+                    <p class="text-[10px] tracking-[1em] font-bold opacity-0 group-hover:opacity-100 transition duration-700 mt-4">ENTER UNIVERSE</p>
+                </div>
+            </div>
+        </div>
+    </section>
+   <div class="announcement-bar">
+    <div class="marquee-content">
+        <span>Free treasure bag on minimum shopping of 1799.</span>
+        <span>Free treasure bag on minimum shopping of 1799.</span>
+        <span>Free treasure bag on minimum shopping of 1799.</span>
+        <span>Free treasure bag on minimum shopping of 1799.</span>
+        </div>
+</div>
+
+<style>
+    .announcement-bar {
+        background-color: #000; /* Black background matches the UI */
+        color: #fff;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 10px 0;
+        border-bottom: 1px solid #333;
+        font-family: sans-serif;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .marquee-content {
+        display: inline-block;
+        padding-left: 100%;
+        animation: marquee 20s linear infinite;
+    }
+
+    .marquee-content span {
+        padding: 0 40px; /* Space between repeating text */
+    }
+
+    /* Animation moving right to left */
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+</style>
+    <main id="universe-container" class="hidden-section">
+        <header class="h-[70vh] flex flex-col items-center justify-center text-center relative overflow-hidden">
+            <h1 id="universe-title" class="text-[12vw] font-black uppercase leading-none tracking-tighter z-10">COLLECTION</h1>
+            <h1 class="text-[12vw] font-black uppercase leading-none tracking-tighter outline-text -mt-10 italic z-0">RARE U</h1>
+        </header>
+
+        <div class="curved-wrapper mb-40" id="arch-container">
+            <div class="arch-card h-low" id="arch-0"></div>
+            <div class="arch-card h-mid" id="arch-1"></div>
+            <div class="arch-card h-high" id="arch-2"></div>
+            <div class="arch-card h-mid" id="arch-3"></div>
+            <div class="arch-card h-low" id="arch-4"></div>
+        </div>
+     
+        <style>   
+    /* Category Vault Styles */
+    .vault-container {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding: 40px 0;
+        scroll-snap-type: x mandatory;
+    }
+    .vault-card {
+        min-width: 280px;
+        height: 400px;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+        scroll-snap-align: center;
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .vault-card:hover { transform: translateY(-15px); border-color: #ff0000; }
+    .vault-card img { filter: grayscale(1); transition: 0.8s ease; width: 100%; height: 100%; object-fit: cover; }
+    .vault-card:hover img { filter: grayscale(0); scale: 1.1; }
+
+    /* Product Grid Styles */
+    .product-card {
+        background: #0a0a0a;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.5s ease;
+    }
+    .product-image-wrapper {
+        aspect-ratio: 3/4;
+        position: relative;
+        overflow: hidden;
+    }
+    .add-to-cart-btn {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, #ff0000, #990000);
+        color: white;
+        padding: 15px;
+        text-transform: uppercase;
+        font-weight: 900;
+        font-size: 10px;
+        letter-spacing: 2px;
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+    }
+    .product-card:hover .add-to-cart-btn { transform: translateY(0); }
+</style>
+
+<style>
+    /* 1. PRODUCT GRID & CARD STYLING */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: 2rem;
+    }
+
+    .product-card {
+        background: #000;
+        border: 1px solid #1a1a1a;
+        border-radius: 24px;
+        overflow: hidden;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        border-color: #ff0000;
+        box-shadow: 0 20px 40px rgba(255, 0, 0, 0.1);
+    }
+
+    /* 2. IMAGE TOGGLE ANIMATION */
+    .image-container {
+        position: relative;
+        aspect-ratio: 3/4;
+        overflow: hidden;
+        background: #111;
+    }
+
+    .primary-img, .secondary-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease, opacity 0.5s ease;
+    }
+
+    .secondary-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transform: scale(1.1);
+    }
+
+    /* Hover State: Swap Images */
+    .product-card:hover .primary-img {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+
+    .product-card:hover .secondary-img {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* 3. PREMIUM CART BUTTON */
+    .cart-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        transform: translateY(100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover .cart-overlay {
+        transform: translateY(0);
+    }
+
+    .btn-whatsapp {
+        width: 100%;
+        background: #ff0000;
+        color: white;
+        padding: 1.25rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-whatsapp:hover {
+        background: #cc0000;
+    }
+</style>
+
+<div class="product-grid">
+    <div class="product-card">
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=600" class="primary-img" alt="Main View">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=600" class="secondary-img" alt="Detail View">
+            
+            <div class="cart-overlay">
+                <button onclick="sendToWhatsApp('Shadow Geometry Jacket', '1,099')" class="btn-whatsapp">
+                    Add to Cart <span class="text-lg">→</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="text-[11px] font-black uppercase tracking-widest text-zinc-400">Streetwear / Outerwear</h3>
+                <span class="bg-red-600/10 text-red-500 text-[9px] px-2 py-1 rounded-full font-bold">-50% OFF</span>
+            </div>
+            <h2 class="text-lg font-black uppercase italic tracking-tighter mb-4">Shadow Geometry Jacket</h2>
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-black text-white">Rs. 1,099</span>
+                <span class="text-sm text-zinc-600 line-through">Rs. 2,199</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function sendToWhatsApp(name, price) {
+        const phoneNumber = "911234567890"; // REPLACE WITH YOUR NUMBER
+        const message = `*NEW ORDER:* %0A---%0A*Item:* ${name}%0A*Price:* Rs. ${price}%0A---%0AIs this item currently in stock?`;
+        const url = `https://wa.me/${phoneNumber}?text=${message}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+
+
+     <section class="bg-black py-24 px-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="reveal-text">
+            <span class="text-red-600 font-black tracking-[0.5em] uppercase text-[9px] block mb-4">The Selection</span>
+            <h2 class="text-5xl md:text-7xl font-black italic uppercase text-white tracking-tighter leading-none">
+                Explore <br><span class="text-zinc-800">The Vault</span>
+            </h2>
+        </div>
+        <div class="hidden md:flex gap-3">
+            <button onclick="scrollVault('left')" class="group w-14 h-14 border border-zinc-800 rounded-full flex items-center justify-center hover:bg-white transition-all duration-500">
+                <span class="text-white group-hover:text-black transition-colors">←</span>
+            </button>
+            <button onclick="scrollVault('right')" class="group w-14 h-14 border border-zinc-800 rounded-full flex items-center justify-center hover:bg-white transition-all duration-500">
+                <span class="text-white group-hover:text-black transition-colors">→</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="categoryVault" class="flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory py-10 px-4">
+        
+        <div class="snap-start group relative min-w-[350px] md:min-w-[450px] h-[550px] rounded-[40px] overflow-hidden bg-zinc-900 border border-zinc-800/50">
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800" class="vault-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000 ease-in-out">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+            
+            <div class="absolute bottom-0 left-0 p-10 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <h3 class="text-4xl font-black italic uppercase text-white mb-2 leading-none">Shoes</h3>
+                <div class="flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                    <span class="h-[1px] w-12 bg-red-600"></span>
+                    <p class="text-[10px] text-zinc-400 font-bold uppercase tracking-[0.3em]">View Collection</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="snap-start group relative min-w-[350px] md:min-w-[450px] h-[550px] rounded-[40px] overflow-hidden bg-zinc-900 border border-zinc-800/50">
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800" class="vault-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000 ease-in-out">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+            
+            <div class="absolute bottom-0 left-0 p-10 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <h3 class="text-4xl font-black italic uppercase text-white mb-2 leading-none">Watches</h3>
+                <div class="flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                    <span class="h-[1px] w-12 bg-red-600"></span>
+                    <p class="text-[10px] text-zinc-400 font-bold uppercase tracking-[0.3em]">View Collection</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="snap-start group relative min-w-[350px] md:min-w-[450px] h-[550px] rounded-[40px] overflow-hidden bg-zinc-900 border border-zinc-800/50">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800" class="vault-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000 ease-in-out">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+            
+            <div class="absolute bottom-0 left-0 p-10 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <h3 class="text-4xl font-black italic uppercase text-white mb-2 leading-none">Hoodies</h3>
+                <div class="flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                    <span class="h-[1px] w-12 bg-red-600"></span>
+                    <p class="text-[10px] text-zinc-400 font-bold uppercase tracking-[0.3em]">View Collection</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* Hide scrollbar but keep functionality */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom Bezier for Premium Feel */
+    .vault-img {
+        transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+</style>
+
+<script>
+    // Smooth scroll buttons logic
+    function scrollVault(direction) {
+        const container = document.getElementById('categoryVault');
+        const scrollAmount = 500;
+        if (direction === 'left') {
+            container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        } else {
+            container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+    }
+</script>
+
+<style>
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+    </main>
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDgpaDW7pOkIPgLJJnMrPX45R3vMdw4ObY",
+            authDomain: "trendy-17cdf.firebaseapp.com",
+            projectId: "trendy-17cdf",
+            storageBucket: "trendy-17cdf.firebasestorage.app",
+            messagingSenderId: "923863559200",
+            appId: "1:923863559200:web:8740101ac9fde83385e045"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // WHATSAPP REDIRECT
+        window.checkout = (name, price) => {
+            const phone = "919876543210"; // Your Number
+            const text = `Hello RARE U! %0A%0A I am interested in: *${name}* %0A Price: *Rs. ${price}* %0A%0A Please confirm availability!`;
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        };
+
+        window.loadStore = async function(gender) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '<p class="text-zinc-700 animate-pulse text-[10px] uppercase font-black">Fetching Collection...</p>';
+            
+            try {
+                const q = query(collection(db, "products"), where("gender", "==", gender), orderBy("createdAt", "desc"));
+                const snapshot = await getDocs(q);
+                grid.innerHTML = '';
+                
+                let index = 0;
+                snapshot.forEach((doc) => {
+                    const item = doc.data();
+                    
+                    if(index < 5) {
+                        const arch = document.getElementById(`arch-${index}`);
+                        arch.innerHTML = `<img src="${item.imageUrl}" class="w-full h-full object-cover">`;
+                    } else {
+                        const card = document.createElement('div');
+                        card.className = "group reveal";
+                        card.style.animationDelay = `${(index - 5) * 0.1}s`;
+                        card.innerHTML = `
+                            <div class="aspect-[3/4] overflow-hidden rounded-[30px] bg-zinc-900 relative border border-zinc-800/50">
+                                <img src="${item.imageUrl}" class="w-full h-full object-cover group-hover:scale-110 transition duration-[1.5s]">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button onclick="checkout('${item.name}', '${item.price}')" class="bg-white text-black px-8 py-4 rounded-full text-[10px] font-black uppercase tracking-tighter hover:bg-red-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">Add to Bag +</button>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex justify-between items-start">
+                                <h3 class="text-[11px] font-black uppercase tracking-widest text-white/90">${item.name}</h3>
+                                <p class="text-red-600 font-black text-sm">Rs. ${item.price}</p>
+                            </div>
+                        `;
+                        grid.appendChild(card);
+                    }
+                    index++;
+                });
+            } catch (e) { console.error(e); }
+        };
+
+        window.showSection = (gender) => {
+            document.getElementById('gender-gate').style.display = 'none';
+            document.getElementById('universe-container').style.display = 'block';
+            document.getElementById('common-footer').style.display = 'block';
+            document.getElementById('universe-title').innerText = gender + " Universe";
+            window.loadStore(gender);
+            startAuthTimer();
+        };
+
+        window.resetToGateway = () => { location.reload(); };
+
+        let timerStarted = false;
+        function startAuthTimer() {
+            if (timerStarted) return;
+            timerStarted = true;
+            setTimeout(() => {
+                const overlay = document.getElementById('auth-overlay');
+                overlay.style.display = 'flex';
+                setTimeout(() => overlay.classList.add('show'), 10);
+                document.body.style.overflow = 'hidden';
+            }, 25000);
+        }
+
+        window.closePopup = () => {
+            document.getElementById('auth-overlay').classList.remove('show');
+            setTimeout(() => {
+                document.getElementById('auth-overlay').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 800);
+        };
+    </script>
+    
+<section class="relative bg-black py-32 px-10 min-h-[120vh] overflow-hidden" id="aboutRareU">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+        
+        <div class="flex-1 z-20">
+            <p class="text-red-600 font-black tracking-[0.5em] uppercase text-[10px] mb-4">Established 2026</p>
+            <h2 class="text-6xl md:text-8xl font-black italic uppercase text-white leading-[0.9] mb-8">
+                About <br><span class="text-zinc-800">RareU</span>
+            </h2>
+            <p class="text-zinc-400 text-sm leading-relaxed max-w-md mb-8 font-medium">
+                RareU is not just a brand; it is a movement. Born from the streets and refined by premium craftsmanship, we create "confidential" streetwear for those who choose to stay rare in a world of copies.
+            </p>
+            <button class="border border-white text-white px-10 py-4 text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+                Our Story
+            </button>
+        </div>
+
+        <div class="flex-1 relative h-[600px] w-full" id="collageContainer">
+            <div class="corner-card absolute top-0 left-0 w-48 h-64 rounded-2xl overflow-hidden shadow-2xl z-10" 
+                 data-start-x="-200" data-start-y="-200">
+                <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=500" class="w-full h-full object-cover">
+            </div>
+
+            <div class="corner-card absolute top-10 right-0 w-56 h-72 rounded-2xl overflow-hidden shadow-2xl z-0"
+                 data-start-x="200" data-start-y="-300">
+                <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=500" class="w-full h-full object-cover">
+            </div>
+
+            <div class="corner-card absolute bottom-10 left-10 w-52 h-64 rounded-2xl overflow-hidden shadow-2xl z-20"
+                 data-start-x="-300" data-start-y="200">
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=500" class="w-full h-full object-cover">
+            </div>
+
+            <div class="corner-card absolute bottom-0 right-10 w-64 h-80 rounded-2xl overflow-hidden shadow-2xl z-10 border-2 border-red-600/30"
+                 data-start-x="300" data-start-y="400">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Initial state for corner cards */
+    .corner-card {
+        will-change: transform, opacity;
+        opacity: 0;
+        transition: transform 0.1s linear, opacity 0.4s ease-out;
+    }
+</style>
+
+<script>
+    window.addEventListener('scroll', () => {
+        const section = document.getElementById('aboutRareU');
+        const cards = document.querySelectorAll('.corner-card');
+        const rect = section.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        // Calculate progress (0 when section hits bottom of screen, 1 when section is centered)
+        let progress = (windowHeight - rect.top) / (windowHeight);
+        progress = Math.max(0, Math.min(1, progress)); // Clamp between 0 and 1
+
+        cards.forEach(card => {
+            // Get the unique start coordinates for each card
+            const startX = card.getAttribute('data-start-x');
+            const startY = card.getAttribute('data-start-y');
+            
+            // Calculate current offset: Start at full offset and move to 0
+            const currentX = startX * (1 - progress);
+            const currentY = startY * (1 - progress);
+            
+            // Apply scale effect (expand as it hits the center)
+            const scale = 0.8 + (progress * 0.2);
+
+            card.style.transform = `translate(${currentX}px, ${currentY}px) scale(${scale})`;
+            card.style.opacity = progress;
+        });
+    });
+</script>
+
+<style>
+    /* Section specific styles */
+    .reveal-box {
+        overflow: hidden;
+        background: #000;
+    }
+
+    /* Initial stretch state */
+    .scroll-img {
+        transform: scale(1.5);
+        will-change: transform;
+    }
+
+    /* Staggered offsets for the 4-photo grid */
+    @media (min-width: 1024px) {
+        .card-sm:nth-child(odd) { transform: translateY(-40px); }
+        .card-sm:nth-child(even) { transform: translateY(40px); }
+    }
+</style>
+
+<script>
+    /**
+     * Shrink and Stretch Animation Logic
+     * Changes image scale based on scroll position within the viewport
+     */
+    const handleScrollAnimation = () => {
+        const images = document.querySelectorAll('.scroll-img');
+        
+        images.forEach(img => {
+            const container = img.parentElement;
+            const rect = container.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            // Calculate how much of the element has passed through the view
+            // 1.0 = Bottom of screen, 0.0 = Top of screen
+            const viewProgress = (windowHeight - rect.top) / (windowHeight + rect.height);
+            
+            if (viewProgress > 0 && viewProgress < 1.8) {
+                // Calculation: Scale from 1.5 (stretched) down to 1.0 (natural)
+                const scaleFactor = 1.5 - (0.5 * viewProgress);
+                // Ensure it never shrinks below original size (1.0)
+                const finalScale = Math.max(1, scaleFactor);
+                
+                img.style.transform = `scale(${finalScale})`;
+            }
+        });
+    };
+
+    // Listen for scroll events
+    window.addEventListener('scroll', handleScrollAnimation);
+    // Trigger once on load to set initial positions
+    window.addEventListener('load', handleScrollAnimation);
+</script>
+
+<footer class="bg-black text-white pt-24 pb-12 border-t border-zinc-900 overflow-hidden">
+    
+    <div class="max-w-7xl mx-auto px-10 grid grid-cols-1 md:grid-cols-4 gap-12 pb-24 border-b border-zinc-900/50 mb-20">
+        
+        <div class="group flex flex-col items-center text-center">
+            <div class="mb-6 transform transition-transform duration-500 group-hover:-translate-y-3">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 group-hover:opacity-100 transition-opacity">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+            </div>
+            <h4 class="text-[11px] font-black uppercase tracking-[0.3em] mb-2">Free Shipping</h4>
+            <p class="text-zinc-500 text-[10px] font-medium uppercase tracking-widest">On orders over ₹999</p>
+        </div>
+
+        <div class="group flex flex-col items-center text-center">
+            <div class="mb-6 transform transition-transform duration-500 group-hover:-translate-y-3">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 group-hover:opacity-100 transition-opacity">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+            </div>
+            <h4 class="text-[11px] font-black uppercase tracking-[0.3em] mb-2">Easy Returns</h4>
+            <p class="text-zinc-500 text-[10px] font-medium uppercase tracking-widest">Hassle Free Policy</p>
+        </div>
+
+        <div class="group flex flex-col items-center text-center">
+            <div class="mb-6 transform transition-transform duration-500 group-hover:-translate-y-3">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 group-hover:opacity-100 transition-opacity">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </div>
+            <h4 class="text-[11px] font-black uppercase tracking-[0.3em] mb-2">Online Support</h4>
+            <p class="text-zinc-500 text-[10px] font-medium uppercase tracking-widest">24/7 Dedicated Team</p>
+        </div>
+
+        <div class="group flex flex-col items-center text-center">
+            <div class="mb-6 transform transition-transform duration-500 group-hover:-translate-y-3">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 group-hover:opacity-100 transition-opacity">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                </svg>
+            </div>
+            <h4 class="text-[11px] font-black uppercase tracking-[0.3em] mb-2">Flexible Payment</h4>
+            <p class="text-zinc-500 text-[10px] font-medium uppercase tracking-widest">Secure Multi-Methods</p>
+        </div>
+    </div>
+
+    <div class="relative py-32 flex flex-col items-center">
+        <div class="absolute w-full h-full top-0 left-0 bg-gradient-to-b from-transparent via-red-900/5 to-transparent pointer-events-none"></div>
+        
+        <div class="relative z-10 w-full max-w-5xl px-10">
+            <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=1200" class="w-full opacity-60 hover:opacity-100 transition-opacity duration-1000 grayscale hover:grayscale-0">
+            
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <h2 class="text-[12vw] font-black italic uppercase tracking-tighter leading-none opacity-10 text-white">VISION</h2>
+                <div class="mt-[-4vw]">
+                    <h3 class="text-4xl md:text-6xl font-black italic uppercase text-white tracking-tight">Stay <span class="text-red-600">Rare</span></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-10 py-20 grid grid-cols-1 md:grid-cols-4 gap-16 border-t border-zinc-900">
+        <div class="col-span-1">
+            <div class="text-2xl font-black italic tracking-tighter text-white mb-6">RARE<span class="text-red-600">U</span></div>
+            <p class="text-zinc-600 text-[10px] leading-loose font-bold uppercase tracking-widest">
+                Redefining modern streetwear through boldness and confidential craftsmanship.
+            </p>
+        </div>
+
+        <div class="space-y-6">
+            <h5 class="text-white text-[11px] font-black uppercase tracking-[0.4em]">Company</h5>
+            <ul class="space-y-4 text-zinc-500 text-[10px] font-bold uppercase tracking-widest">
+                <li><a href="#" class="hover:text-red-600 transition">Privacy Policy</a></li>
+                <li><a href="#" class="hover:text-red-600 transition">Refund Policy</a></li>
+                <li><a href="#" class="hover:text-red-600 transition">Shipping Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="space-y-6">
+            <h5 class="text-white text-[11px] font-black uppercase tracking-[0.4em]">Social</h5>
+            <ul class="space-y-4 text-zinc-500 text-[10px] font-bold uppercase tracking-widest">
+                <li><a href="#" class="hover:text-red-600 transition">Instagram</a></li>
+                <li><a href="#" class="hover:text-red-600 transition">Twitter (X)</a></li>
+                <li><a href="#" class="hover:text-red-600 transition">Facebook</a></li>
+            </ul>
+        </div>
+
+        <div class="space-y-6">
+            <h5 class="text-white text-[11px] font-black uppercase tracking-[0.4em]">Let's get in touch</h5>
+            <div class="relative">
+                <input type="email" placeholder="ENTER YOUR EMAIL" class="w-full bg-transparent border-b border-zinc-800 py-3 text-[10px] font-bold text-white outline-none focus:border-red-600 transition-colors">
+                <button class="absolute right-0 bottom-3 text-red-600 font-black text-xs">JOIN</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center pt-10 border-t border-zinc-900 mx-10">
+        <p class="text-[9px] text-zinc-700 font-bold uppercase tracking-[0.5em]">© 2026 RareU Premium Wear | All Rights Reserved</p>
+    </div>
+</footer>
+
+<div id="loginPopup" class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-700">
+    <div class="relative bg-zinc-950 border border-zinc-800 p-10 rounded-[40px] w-full max-w-md shadow-2xl transform scale-90 transition-transform duration-500" id="popupCard">
+        
+        <button onclick="closePopup()" class="absolute top-6 right-8 text-zinc-500 hover:text-white transition-colors text-2xl">&times;</button>
+
+        <div class="text-center mb-10">
+            <div class="text-2xl font-black italic tracking-tighter text-white mb-2">RARE<span class="text-red-600">U</span></div>
+            <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.4em]">Unlock the Vault</p>
+        </div>
+
+        <button id="googleLoginBtn" class="w-full flex items-center justify-center gap-4 py-4 bg-white text-black font-black uppercase text-[10px] tracking-widest hover:bg-zinc-200 transition-all mb-6">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Sign in with Google
+        </button>
+
+        <div class="flex items-center gap-4 mb-6">
+            <span class="h-[1px] bg-zinc-800 flex-1"></span>
+            <span class="text-[9px] text-zinc-600 font-bold uppercase tracking-widest">or email</span>
+            <span class="h-[1px] bg-zinc-800 flex-1"></span>
+        </div>
+
+        <form class="space-y-4">
+            <input type="email" placeholder="EMAIL ADDRESS" class="w-full bg-zinc-900 border border-zinc-800 py-4 px-6 text-[10px] text-white outline-none focus:border-red-600 transition-colors">
+            <input type="password" placeholder="PASSWORD" class="w-full bg-zinc-900 border border-zinc-800 py-4 px-6 text-[10px] text-white outline-none focus:border-red-600 transition-colors">
+            <button class="w-full py-4 bg-red-600 text-white font-black uppercase text-[10px] tracking-widest hover:bg-red-700 transition-all mt-4">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center text-[9px] text-zinc-500 mt-8 font-bold uppercase tracking-widest">
+            Don't have an account? <a href="#" class="text-white hover:text-red-600">Register now</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

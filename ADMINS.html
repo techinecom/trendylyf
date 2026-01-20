@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RARE U | Admin Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #050505; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass-card { background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); }
+        input, select { background: #111 !important; border: 1px solid #222 !important; color: white !important; }
+        input:focus { border-color: #ff0000 !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 0, 0.1); color: #ff0000; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <aside class="w-64 border-r border-zinc-900 flex flex-col p-6 hidden md:flex">
+        <div class="text-2xl font-black uppercase mb-12">RARE <span class="text-red-600">U</span></div>
+        <nav class="space-y-2 flex-1">
+            <a href="#" class="sidebar-link block p-4 rounded-xl text-xs font-bold uppercase transition text-red-600 bg-red-600/5">Inventory</a>
+            <a href="#" class="sidebar-link block p-4 rounded-xl text-xs font-bold uppercase transition">Orders</a>
+            <a href="#" class="sidebar-link block p-4 rounded-xl text-xs font-bold uppercase transition">Customers</a>
+        </nav>
+        <div class="text-[8px] text-zinc-600 uppercase font-bold">Trendy v1.0.0</div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-6 md:p-12">
+        
+        <header class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-3xl font-black uppercase tracking-tighter">Inventory Control</h1>
+                <p class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest mt-1">Manage Store Database</p>
+            </div>
+            <div id="upload-status" class="text-[10px] font-bold uppercase text-red-600 animate-pulse hidden">Uploading...</div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            
+            <div class="lg:col-span-1 glass-card p-8 rounded-[40px] h-fit sticky top-0">
+                <h2 class="text-sm font-black uppercase mb-6 tracking-widest">Add New Product</h2>
+                <div class="space-y-5">
+                    <div>
+                        <label class="text-[9px] font-bold uppercase text-zinc-500 ml-1">Product Title</label>
+                        <input type="text" id="p_name" placeholder="e.g. Vintage Oversized Tee" class="w-full p-4 rounded-xl text-xs mt-1 outline-none">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[9px] font-bold uppercase text-zinc-500 ml-1">Price (Rs)</label>
+                            <input type="number" id="p_price" placeholder="999" class="w-full p-4 rounded-xl text-xs mt-1 outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[9px] font-bold uppercase text-zinc-500 ml-1">Category</label>
+                            <select id="p_cat" class="w-full p-4 rounded-xl text-xs mt-1 outline-none">
+                                <option>Clothes</option>
+                                <option>Shoes</option>
+                                <option>Watches</option>
+                                <option>Sunglasses</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[9px] font-bold uppercase text-zinc-500 ml-1">Gender Universe</label>
+                        <select id="p_gender" class="w-full p-4 rounded-xl text-xs mt-1 outline-none">
+                            <option value="men">Men</option>
+                            <option value="women">Women</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-[9px] font-bold uppercase text-zinc-500 ml-1">Product Image</label>
+                        <input type="file" id="p_image" class="w-full p-3 rounded-xl text-[10px] mt-1 file:bg-zinc-800 file:border-none file:text-white file:px-3 file:py-1 file:rounded-md file:mr-4 file:font-bold">
+                    </div>
+                    
+                    <button onclick="handleUpload()" class="w-full bg-red-600 text-white py-4 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-500">Publish to Cloud</button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 glass-card p-8 rounded-[40px]">
+                <h2 class="text-sm font-black uppercase mb-6 tracking-widest">Live Products</h2>
+                <div id="inventory-list" class="space-y-4">
+                    <p class="text-[10px] text-zinc-600 animate-pulse">Fetching from Trendy Servers...</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDgpaDW7pOkIPgLJJnMrPX45R3vMdw4ObY",
+            authDomain: "trendy-17cdf.firebaseapp.com",
+            projectId: "trendy-17cdf",
+            storageBucket: "trendy-17cdf.firebasestorage.app",
+            messagingSenderId: "923863559200",
+            appId: "1:923863559200:web:8740101ac9fde83385e045"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // --- UPLOAD FUNCTION ---
+        window.handleUpload = async function() {
+            const name = document.getElementById('p_name').value;
+            const price = document.getElementById('p_price').value;
+            const category = document.getElementById('p_cat').value;
+            const gender = document.getElementById('p_gender').value;
+            const file = document.getElementById('p_image').files[0];
+            const statusLabel = document.getElementById('upload-status');
+
+            if(!name || !price || !file) return alert("Please fill all fields!");
+
+            statusLabel.classList.remove('hidden');
+
+            try {
+                // 1. Upload Image
+                const storageRef = ref(storage, 'products/' + Date.now() + "_" + file.name);
+                const snapshot = await uploadBytes(storageRef, file);
+                const url = await getDownloadURL(snapshot.ref);
+
+                // 2. Save Data
+                await addDoc(collection(db, "products"), {
+                    name,
+                    price: Number(price),
+                    category,
+                    gender,
+                    imageUrl: url,
+                    createdAt: new Date()
+                });
+
+                statusLabel.classList.add('hidden');
+                alert("SUCCESS: Product is live on RARE U");
+                document.getElementById('p_name').value = '';
+                document.getElementById('p_price').value = '';
+            } catch (e) {
+                console.error(e);
+                alert("Error: Check Firebase Rules!");
+            }
+        };
+
+        // --- LIVE SYNC INVENTORY ---
+        const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+        onSnapshot(q, (snapshot) => {
+            const list = document.getElementById('inventory-list');
+            list.innerHTML = '';
+
+            snapshot.forEach((p) => {
+                const data = p.data();
+                list.innerHTML += `
+                    <div class="flex items-center justify-between p-4 bg-black/40 border border-zinc-900 rounded-2xl group hover:border-red-600/30 transition">
+                        <div class="flex items-center space-x-4">
+                            <img src="${data.imageUrl}" class="w-12 h-12 object-cover rounded-lg bg-zinc-900">
+                            <div>
+                                <h4 class="text-[10px] font-black uppercase">${data.name}</h4>
+                                <p class="text-[8px] text-zinc-500 font-bold uppercase tracking-widest">${data.gender} • ${data.category} • Rs. ${data.price}</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteProduct('${p.id}')" class="text-[9px] font-bold text-zinc-700 hover:text-red-600 transition uppercase">Remove</button>
+                    </div>
+                `;
+            });
+        });
+
+        // --- DELETE FUNCTION ---
+        window.deleteProduct = async function(id) {
+            if(confirm("Permanently remove this product?")) {
+                await deleteDoc(doc(db, "products", id));
+            }
+        };
+    </script>
+</body>
+</html>
